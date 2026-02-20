@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydratation plus | Rendimiento Superior</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0062ff;
+            --accent: #adff2f;
+            --dark: #050a18;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; background-color: var(--dark); color: var(--white); overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* --- Navegación --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            position: absolute;
+            width: 100%;
+            z-index: 100;
+        }
+        .logo { font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+        .nav-links a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(0, 98, 255, 0.2) 0%, transparent 70%),
+                        url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 0 20px;
+        }
+        .hero-inner h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 1; margin-bottom: 20px; font-weight: 900; }
+        .hero-inner p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; opacity: 0.8; }
+        
+        .btn-main {
+            padding: 18px 40px;
+            background: var(--accent);
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 10px 30px rgba(173, 255, 47, 0.3);
+            transition: 0.4s;
+            display: inline-block;
+        }
+        .btn-main:hover { transform: scale(1.05); background: white; }
+
+        /* --- Sección Beneficios --- */
+        .features { padding: 100px 8%; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .feature-card {
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+        .feature-card:hover { border-color: var(--primary); transform: translateY(-10px); }
+        .feature-card i { font-size: 2rem; color: var(--accent); margin-bottom: 20px; }
+        .feature-card h3 { margin-bottom: 15px; font-size: 1.5rem; }
+
+        /* --- Formulario WhatsApp --- */
+        .contact-container { padding: 100px 8%; display: flex; align-items: center; justify-content: center; background: #080f1f; }
+        .contact-box {
+            background: var(--white);
+            color: var(--dark);
+            padding: 50px;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+        .contact-box h2 { font-size: 2.5rem; margin-bottom: 30px; }
+        .form-group { margin-bottom: 15px; text-align: left; }
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            font-family: inherit;
+            margin-top: 5px;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { background: var(--dark); }
+
+        /* --- Footer & Redes --- */
+        footer { padding: 60px 8%; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
+        .social-icons { margin: 30px 0; }
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+        .social-icons a:hover { color: var(--accent); }
+        .phone-footer { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; display: block; text-decoration: none; color: white; }
+
+        @media (max-width: 768px) {
+            .hero-inner h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">HYDRATATION<span> PLUS</span></div>
+        <div class="nav-links">
+            <a href="#beneficios">Beneficios</a>
+            <a href="#pedido">Hacer Pedido</a>
+            <a href="https://wa.me/593981167889" target="_blank">Soporte</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-inner">
+            <h1>MÁS QUE AGUA. <br><span>PODER PURO.</span></h1>
+            <p>Recupera electrolitos, maximiza tu energía y alcanza tu mejor versión con Hydratation plus.</p>
+            <a href="#pedido" class="btn-main">Quiero mi pack</a>
+        </div>
+    </header>
+
+    <section class="features" id="beneficios">
+        <div class="feature-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Energía Inmediata</h3>
+            <p>Fórmula diseñada para atletas que no conocen los límites.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-tint"></i>
+            <h3>Zero Azúcar</h3>
+            <p>Hidratación inteligente sin calorías vacías ni químicos.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-medal"></i>
+            <h3>Calidad Premium</h3>
+            <p>Minerales quelatados para una absorción celular superior.</p>
+        </div>
+    </section>
+
+    <section class="contact-container" id="pedido">
+        <div class="contact-box">
+            <h2>Pide Ahora</h2>
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+                <select id="flavor">
+                    <option value="Combo Mixto">Combo Mixto (Recomendado)</option>
+                    <option value="Cítrico Intenso">Cítrico Intenso</option>
+                    <option value="Frutos Rojos">Frutos Rojos</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <textarea id="address" rows="3" placeholder="Dirección de entrega"></textarea>
+            </div>
+            <button class="btn-submit" onclick="sendWhatsApp()">PEDIR POR WHATSAPP</button>
+        </div>
+    </section>
+
+    <footer>
+        <h3>Hydratation plus</h3>
+        <p>Siguenos en nuestras redes sociales</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <a href="tel:0981167889" class="phone-footer"><i class="fas fa-phone"></i> 0981167889</a>
+        <p style="opacity: 0.5; font-size: 0.8rem;">&copy; 2026 Hydratation plus. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function sendWhatsApp() {
+            const phone = "593981167889"; // Prefijo Ecuador
+            const name = document.getElementById('name').value;
+            const flavor = document.getElementById('flavor').value;
+            const address = document.getElementById('address').value;
+
+            if(!name || !address) {
+                alert("Por favor completa los datos para procesar tu pedido.");
+                return;
+            }
+
+            const message = `¡Hola *Hydratation plus*! 👋%0A%0AQuiero realizar un pedido:%0A👤 *Nombre:* ${name}%0A🥤 *Sabor:* ${flavor}%0A📍 *Dirección:* ${address}%0A%0A_Enviado desde la Landing Page._`;
+            
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
